@@ -107,7 +107,7 @@ for (int i = 0; i < p->alerts.cnt; i++) {
 
 **JsonBuilder。** 拼 JSON 用的是 `SCJsonBuilder`，它是用 Rust 实现的(`rust/src/jsonbuilder.rs:107`)，C 这边通过 `SCJbSetString()`、`SCJbSetUint()` 这类函数往里加字段。各日志模块用的都是这一套，所以输出的格式完全统一。
 
-**共用的头。** 每一行 EVE 都以 `CreateEveHeader()`(`src/output-json.c:832`)开头：`timestamp`、`flow_id`、`in_iface`、`event_type`、五元组、`pkt_src`……00 篇开头那行 http 事件的前半部分，就是它拼出来的；当时说"字段顺序与 8.0.7 的实际输出一致"，依据就是这个函数里各字段的写入顺序。
+**共用的头。** 每一行 EVE 都以 `CreateEveHeader()`(`src/output-json.c:832`)开头：`timestamp`、`flow_id`、`in_iface`、`event_type`、五元组、`pkt_src`……00 篇开头那行 http 事件的前半部分，就是它拼出来的，字段的先后顺序也和这个函数里的写入顺序一致。
 
 **告警自己的字段。** `AlertJsonHeader()`(`src/output-json-alert.c:210`)加上 `alert` 对象：`action`、`gid`、`signature_id`、`rev`、`signature`(就是规则的 `msg`)、`category`、`severity`。第 8 篇里规则的 `sid`、`rev`、`msg`，在这里原样出现在 JSON 里。如果告警来自应用层事务，默认还会把这个事务的字段一起带上，比如命中 HTTP 规则的告警里，会有一个类似 http 事件的 `http` 对象，方便直接看到是哪个请求触发的。
 
