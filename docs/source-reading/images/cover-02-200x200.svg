@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#0d1b33"/>
+  <stop offset="1" stop-color="#173a6b"/>
+</linearGradient>
+<radialGradient id="glow">
+  <stop offset="0" stop-color="#ffd166" stop-opacity="0.92"/>
+  <stop offset="0.55" stop-color="#ffd166" stop-opacity="0.28"/>
+  <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+</radialGradient>
+<marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+  <path d="M 0 1 L 7 4 L 0 7 z" fill="#6da7ec"/>
+</marker>
+<marker id="arr-soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+  <path d="M 0 1 L 7 4 L 0 7 z" fill="#4f83c7"/>
+</marker>
+</defs><rect width="200" height="200" fill="url(#bg)"/><text x="100" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="#6da7ec" letter-spacing="1.5">源码阅读 · 02</text><text x="100" y="88" text-anchor="middle" font-size="31" font-weight="800" fill="#ffffff">线程模型</text><text x="100" y="120" text-anchor="middle" font-size="15.5" font-weight="600" fill="#a9c4ea">TmModule 流水线</text><line x1="40" y1="154" x2="160" y2="154" stroke="#6da7ec" stroke-width="2" stroke-opacity="0.55"/><circle cx="40" cy="154" r="8" fill="#6da7ec" stroke="#cfe0f7" stroke-width="1.5"/><circle cx="80" cy="154" r="8" fill="#3987e5" stroke="#cfe0f7" stroke-width="1.5"/><circle cx="120" cy="154" r="8" fill="#256abf" stroke="#cfe0f7" stroke-width="1.5"/><circle cx="160" cy="154" r="8" fill="#184f95" stroke="#cfe0f7" stroke-width="1.5"/><circle cx="100" cy="154" r="16.8" fill="url(#glow)"/><rect x="96.0" y="150.0" width="8" height="8" rx="2.2" fill="#ffd166"/><path d="M 160 166 L 160 176 Q 160 181 155 181 L 45 181 Q 40 181 40 176 L 40 168" fill="none" stroke="#4f83c7" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.85" marker-end="url(#arr-soft)"/></svg>
